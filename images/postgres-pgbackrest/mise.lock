@@ -3,24 +3,24 @@
 lockfile_version = 3
 
 [[tools."github:aptible/supercronic"]]
-version = "0.2.51"
+version = "0.2.52"
 backend = "github:aptible/supercronic"
-specifiers = ["v0.2.51"]
+specifiers = ["v0.2.52"]
 
 [tools."github:aptible/supercronic"."platforms.linux-arm64-musl"]
-checksum = "sha256:4ae22576a78223d8ccdf5f3b3660a5cbb5288416bf0ca96afc4a36d195932b94"
+checksum = "sha256:24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d"
 checksum_source = "mise-versions"
-url = "https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-arm64"
-url_api = "https://api.github.com/repos/aptible/supercronic/releases/assets/662964204"
+url = "https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-arm64"
+url_api = "https://api.github.com/repos/aptible/supercronic/releases/assets/813924368"
 
 [tools."github:aptible/supercronic"."platforms.linux-x64"]
-checksum = "sha256:cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123"
+checksum = "sha256:e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
 checksum_source = "mise-versions"
-url = "https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64"
-url_api = "https://api.github.com/repos/aptible/supercronic/releases/assets/662964203"
+url = "https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-amd64"
+url_api = "https://api.github.com/repos/aptible/supercronic/releases/assets/813924370"
 
 [tools."github:aptible/supercronic"."platforms.linux-x64-musl"]
-checksum = "sha256:cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123"
+checksum = "sha256:e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
 checksum_source = "mise-versions"
-url = "https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64"
-url_api = "https://api.github.com/repos/aptible/supercronic/releases/assets/662964203"
+url = "https://github.com/aptible/supercronic/releases/download/v0.2.52/supercronic-linux-amd64"
+url_api = "https://api.github.com/repos/aptible/supercronic/releases/assets/813924370"
