@@ -7,7 +7,7 @@
 # 一个镜像两个角色：postgres 主服务本体（官方 ENTRYPOINT 不变）与
 # pgbackrest sidecar（entrypoint 覆盖为 supercronic）。
 # 消费方：services 仓库的 edge/postgres。
-FROM postgres:18.7@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b AS base
+FROM postgres:18.7@sha256:6ffe8a1f493d046f17c6ba72238347d9b9c63bf90d1dd385ecee394942eaf8bc AS base
 
 # pgdg 源：手动导入签名 key 并写入 sources.list（与已验证的 barman 镜像同模式）；
 # postgres:18.6 基础镜像不含 curl/gnupg，需先安装。
@@ -22,11 +22,11 @@ RUN apt-get update \
 # renovate: datasource=deb depName=pgbackrest registryUrls=http://apt.postgresql.org/pub/repos/apt
 # suite 由版本后缀（pgdg12+1）自述，不单独声明。
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends pgbackrest=2.60.1-1.pgdg12+1 \
+    && apt-get install -y --no-install-recommends pgbackrest=2.60.2-1.pgdg12+1 \
     && rm -rf /var/lib/apt/lists/*
 
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS mise-tools
-COPY --from=ghcr.io/jdx/mise:2026.11.14@sha256:7178a0bc7eb30d5090f81237fc0a7830f57e52126b9d8df656e24547437a1e53 /usr/local/bin/mise /usr/local/bin/mise
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS mise-tools
+COPY --from=ghcr.io/jdx/mise:2026.12.19@sha256:8e23abcdcdf40603b71e82b49dd31b6f139e5a62b8fb669cfda07e4a121693f1 /usr/local/bin/mise /usr/local/bin/mise
 # ca-certificates 的版本随 digest 锁定的 alpine 基础镜像走，无需单独 pin
 # hadolint ignore=DL3018
 RUN apk add --no-cache ca-certificates
